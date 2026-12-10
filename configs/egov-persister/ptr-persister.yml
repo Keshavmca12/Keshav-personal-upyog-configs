@@ -7,7 +7,10 @@ serviceMaps:
       isTransaction: true	
       queryMaps:
 
-        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,applicantName,fathername,mobileNumber,emailId,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        # applicantName, mobileNumber and emailId are owned by egov-user and referenced through user_uuid.
+        # The legacy columns remain in eg_ptr_registration for existing rows and stay null for new rows.
+        # fathername is still written here because it is not mapped to an egov-user field.
+        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,fathername,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime,user_uuid,address_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
           jsonMaps:
             - jsonPath: $.PetRegistrationApplications.*.id
@@ -16,14 +19,11 @@ serviceMaps:
 
             - jsonPath: $.PetRegistrationApplications.*.applicationNumber
             
-            - jsonPath: $.PetRegistrationApplications.*.applicantName
-          
+
             - jsonPath: $.PetRegistrationApplications.*.fatherName
             
-            - jsonPath: $.PetRegistrationApplications.*.mobileNumber
-            
-            - jsonPath: $.PetRegistrationApplications.*.emailId
-            
+
+
             - jsonPath: $.PetRegistrationApplications.*.applicationType
 
             - jsonPath: $.PetRegistrationApplications.*.validityDate
@@ -45,6 +45,10 @@ serviceMaps:
             - jsonPath: $.PetRegistrationApplications.*.auditDetails.createdTime
             
             - jsonPath: $.PetRegistrationApplications.*.auditDetails.lastModifiedTime
+
+            - jsonPath: $.PetRegistrationApplications.*.userUuid
+
+            - jsonPath: $.PetRegistrationApplications.*.addressId
 
         - query: INSERT INTO eg_ptr_address(id, tenantid, doorno, latitude, longitude, buildingname, addressid, addressnumber, type, addressline1, addressline2, landmark, street, city, locality, pincode, detail, registrationid, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
@@ -191,7 +195,10 @@ serviceMaps:
       isTransaction: true	
       queryMaps:
 
-        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,applicantName,fathername,mobileNumber,emailId,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        # applicantName, mobileNumber and emailId are owned by egov-user and referenced through user_uuid.
+        # The legacy columns remain in eg_ptr_registration for existing rows and stay null for new rows.
+        # fathername is still written here because it is not mapped to an egov-user field.
+        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,fathername,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime,user_uuid,address_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
           jsonMaps:
             - jsonPath: $.PetRegistrationApplications.*.id
@@ -200,14 +207,11 @@ serviceMaps:
 
             - jsonPath: $.PetRegistrationApplications.*.applicationNumber
             
-            - jsonPath: $.PetRegistrationApplications.*.applicantName
-          
+
             - jsonPath: $.PetRegistrationApplications.*.fatherName
             
-            - jsonPath: $.PetRegistrationApplications.*.mobileNumber
-            
-            - jsonPath: $.PetRegistrationApplications.*.emailId
-            
+
+
             - jsonPath: $.PetRegistrationApplications.*.applicationType
 
             - jsonPath: $.PetRegistrationApplications.*.validityDate
@@ -229,6 +233,10 @@ serviceMaps:
             - jsonPath: $.PetRegistrationApplications.*.auditDetails.createdTime
             
             - jsonPath: $.PetRegistrationApplications.*.auditDetails.lastModifiedTime
+
+            - jsonPath: $.PetRegistrationApplications.*.userUuid
+
+            - jsonPath: $.PetRegistrationApplications.*.addressId
 
         - query: INSERT INTO eg_ptr_address(id, tenantid, doorno, latitude, longitude, buildingname, addressid, addressnumber, type, addressline1, addressline2, landmark, street, city, locality, pincode, detail, registrationid, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
