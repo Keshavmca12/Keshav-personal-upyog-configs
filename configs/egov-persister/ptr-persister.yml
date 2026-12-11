@@ -50,53 +50,7 @@ serviceMaps:
 
             - jsonPath: $.PetRegistrationApplications.*.addressId
 
-        - query: INSERT INTO eg_ptr_address(id, tenantid, doorno, latitude, longitude, buildingname, addressid, addressnumber, type, addressline1, addressline2, landmark, street, city, locality, pincode, detail, registrationid, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-          basePath: PetRegistrationApplications.*
-          jsonMaps:
-            - jsonPath: $.PetRegistrationApplications.*.address.id
-
-            - jsonPath: $.PetRegistrationApplications.*.address.tenantId
-
-            - jsonPath: $.PetRegistrationApplications.*.address.doorNo
-
-            - jsonPath: $.PetRegistrationApplications.*.address.latitude
-
-            - jsonPath: $.PetRegistrationApplications.*.address.longitude
-
-            - jsonPath: $.PetRegistrationApplications.*.address.buildingName
-
-            - jsonPath: $.PetRegistrationApplications.*.address.addressId
-
-            - jsonPath: $.PetRegistrationApplications.*.address.addressNumber
-
-            - jsonPath: $.PetRegistrationApplications.*.address.type
-
-            - jsonPath: $.PetRegistrationApplications.*.address.addressLine1
-
-            - jsonPath: $.PetRegistrationApplications.*.address.addressLine2
-
-            - jsonPath: $.PetRegistrationApplications.*.address.landmark
-
-            - jsonPath: $.PetRegistrationApplications.*.address.street
-
-            - jsonPath: $.PetRegistrationApplications.*.address.city
-
-            - jsonPath: $.PetRegistrationApplications.*.address.locality.name
-
-            - jsonPath: $.PetRegistrationApplications.*.address.pincode
-
-            - jsonPath: $.PetRegistrationApplications.*.address.detail
-
-            - jsonPath: $.PetRegistrationApplications.*.id
-
-            - jsonPath: $.PetRegistrationApplications.*.address.createdBy
-
-            - jsonPath: $.PetRegistrationApplications.*.address.lastModifiedBy
-
-            - jsonPath: $.PetRegistrationApplications.*.address.createdTime
-
-            - jsonPath: $.PetRegistrationApplications.*.address.lastModifiedTime
-            
+        # Personal address is stored in egov-user (address_id on eg_ptr_registration). Legacy eg_ptr_address rows are not written for new applications.
         - query: INSERT INTO eg_ptr_petdetails(id, petName, petType, breedType, petAge, petGender, clinicName, doctorName, lastVaccineDate, vaccinationNumber, petDetailsId, petColor, adoptionDate, birthDate, identificationMark) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
           jsonMaps:
@@ -238,53 +192,7 @@ serviceMaps:
 
             - jsonPath: $.PetRegistrationApplications.*.addressId
 
-        - query: INSERT INTO eg_ptr_address(id, tenantid, doorno, latitude, longitude, buildingname, addressid, addressnumber, type, addressline1, addressline2, landmark, street, city, locality, pincode, detail, registrationid, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-          basePath: PetRegistrationApplications.*
-          jsonMaps:
-            - jsonPath: $.PetRegistrationApplications.*.address.id
-
-            - jsonPath: $.PetRegistrationApplications.*.address.tenantId
-
-            - jsonPath: $.PetRegistrationApplications.*.address.doorNo
-
-            - jsonPath: $.PetRegistrationApplications.*.address.latitude
-
-            - jsonPath: $.PetRegistrationApplications.*.address.longitude
-
-            - jsonPath: $.PetRegistrationApplications.*.address.buildingName
-
-            - jsonPath: $.PetRegistrationApplications.*.address.addressId
-
-            - jsonPath: $.PetRegistrationApplications.*.address.addressNumber
-
-            - jsonPath: $.PetRegistrationApplications.*.address.type
-
-            - jsonPath: $.PetRegistrationApplications.*.address.addressLine1
-
-            - jsonPath: $.PetRegistrationApplications.*.address.addressLine2
-
-            - jsonPath: $.PetRegistrationApplications.*.address.landmark
-
-            - jsonPath: $.PetRegistrationApplications.*.address.street
-
-            - jsonPath: $.PetRegistrationApplications.*.address.city
-
-            - jsonPath: $.PetRegistrationApplications.*.address.locality.name
-
-            - jsonPath: $.PetRegistrationApplications.*.address.pincode
-
-            - jsonPath: $.PetRegistrationApplications.*.address.detail
-
-            - jsonPath: $.PetRegistrationApplications.*.id
-
-            - jsonPath: $.PetRegistrationApplications.*.address.createdBy
-
-            - jsonPath: $.PetRegistrationApplications.*.address.lastModifiedBy
-
-            - jsonPath: $.PetRegistrationApplications.*.address.createdTime
-
-            - jsonPath: $.PetRegistrationApplications.*.address.lastModifiedTime
-            
+        # Personal address is stored in egov-user (address_id on eg_ptr_registration). Legacy eg_ptr_address rows are not written for new applications.
         - query: INSERT INTO eg_ptr_petdetails(id, petName, petType, breedType, petAge, petGender, clinicName, doctorName, lastVaccineDate, vaccinationNumber, petDetailsId, petColor, adoptionDate, birthDate, identificationMark) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
           jsonMaps:
