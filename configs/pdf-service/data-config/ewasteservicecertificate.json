@@ -195,16 +195,37 @@
               {
                 "variable": "Payment_Method",
                 "value": {
-                  "path": "$.pickupDate"
+                  "path": "$.paymentMode"
                 }
               },
               {
-                "array": [
-                  {
-                    "variable": "ewasteDetails",
-                    "path": "$.ewasteDetails"
-                  }
-                ]
+                "variable": "Transaction_Id",
+                "value": {
+                  "path": "$.transactionId"
+                }
+              },
+              {
+                "variable": "ewasteDetailsTable",
+                "type": "array-column",
+                "value": {
+                  "path": "$.ewasteDetails.*"
+                },
+                "format": {
+                  "scema": [
+                    {
+                      "variable": "productName",
+                      "value": "productName"
+                    },
+                    {
+                      "variable": "quantity",
+                      "value": "quantity"
+                    },
+                    {
+                      "variable": "price",
+                      "value": "price"
+                    }
+                  ]
+                }
               }            
               
               
