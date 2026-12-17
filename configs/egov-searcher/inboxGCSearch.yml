@@ -11,7 +11,7 @@ SearchDefinitions:
           ug_gc_application app
           INNER JOIN eg_wf_processinstance_v2 pi
             ON pi.businessid = app.application_no
-            OR pi.businessid IN (SELECT clog.request_no FROM ug_gc_connection_log clog WHERE clog.garbage_id = app.id)
+            OR pi.businessid IN (SELECT clog.request_no FROM ug_gc_connection_log clog WHERE clog.garbage_id = app.id AND clog.status = 'INITIATED')
           LEFT JOIN eg_wf_assignee_v2 assg ON pi.id = assg.processinstanceid
           $where
           AND pi.createdtime IN (select max(createdtime) from eg_wf_processinstance_v2 wf where wf.businessid = pi.businessid GROUP BY wf.businessid)
@@ -58,7 +58,7 @@ SearchDefinitions:
           ug_gc_application app
           INNER JOIN eg_wf_processinstance_v2 pi
             ON pi.businessid = app.application_no
-            OR pi.businessid IN (SELECT clog.request_no FROM ug_gc_connection_log clog WHERE clog.garbage_id = app.id)
+            OR pi.businessid IN (SELECT clog.request_no FROM ug_gc_connection_log clog WHERE clog.garbage_id = app.id AND clog.status = 'INITIATED')
           LEFT JOIN eg_wf_assignee_v2 assg ON pi.id = assg.processinstanceid
           $where
           AND pi.createdtime IN (select max(createdtime) from eg_wf_processinstance_v2 wf where wf.businessid = pi.businessid GROUP BY wf.businessid)
@@ -106,7 +106,7 @@ SearchDefinitions:
           ug_gc_application app
           INNER JOIN eg_wf_processinstance_v2 pi
             ON pi.businessid = app.application_no
-            OR pi.businessid IN (SELECT clog.request_no FROM ug_gc_connection_log clog WHERE clog.garbage_id = app.id)
+            OR pi.businessid IN (SELECT clog.request_no FROM ug_gc_connection_log clog WHERE clog.garbage_id = app.id AND clog.status = 'INITIATED')
           LEFT JOIN eg_wf_assignee_v2 assg ON pi.id = assg.processinstanceid
           $where
           AND pi.createdtime IN (select max(createdtime) from eg_wf_processinstance_v2 wf where wf.businessid = pi.businessid GROUP BY wf.businessid)
