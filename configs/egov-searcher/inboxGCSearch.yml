@@ -47,8 +47,8 @@ SearchDefinitions:
           offset: $.searchCriteria.offset
 
       output:
-        jsonFormat: {"ResponseInfo": {},"garbageAccounts": []}
-        outJsonPath: $.garbageAccounts
+        jsonFormat: {"ResponseInfo": {},"garbageApplications": []}
+        outJsonPath: $.garbageApplications
         responseInfoPath: $.ResponseInfo
     - name: inboxGCSearchdesc
       query:
@@ -94,8 +94,8 @@ SearchDefinitions:
           offset: $.searchCriteria.offset
 
       output:
-        jsonFormat: {"ResponseInfo": {},"garbageAccounts": []}
-        outJsonPath: $.garbageAccounts
+        jsonFormat: {"ResponseInfo": {},"garbageApplications": []}
+        outJsonPath: $.garbageApplications
         responseInfoPath: $.ResponseInfo
 
     - name: inboxGCSearchCount
