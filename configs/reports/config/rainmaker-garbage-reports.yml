@@ -23,29 +23,30 @@ ReportDefinitions:
     source: garbage
     total: false
     isLocalisationRequired: true
-  - name: name
-    label: name
+  - name: garbage_no
+    label: Garbage No.
     type: string
     source: garbage
     total: false
-  - name: mobilenumber
-    label: mobilenumber
+  - name: property_id
+    label: Property ID
     type: string
     source: garbage
     total: false
-  - name: gender
-    label: Gender
+  - name: connection_status
+    label: Connection Status
+    type: string
+    source: garbage
+    total: false
+    isLocalisationRequired: true
+  - name: payment_status
+    label: Payment Status
     type: string
     source: garbage
     total: false
     isLocalisationRequired: true
   - name: business_service
     label: Business_service
-    type: string
-    source: garbage
-    total: false
-  - name: is_active
-    label: Active
     type: string
     source: garbage
     total: false
@@ -60,30 +61,30 @@ ReportDefinitions:
       type: epoch
       source: garbage
       isMandatory: false
-      searchClause: AND a.createdtime>= $fromDate
+      searchClause: AND a.created_time>= $fromDate
     - name: toDate
       label: To Date
       type: epoch
       source: garbage
       isMandatory: false
-      searchClause: AND a.createdtime <= $toDate
+      searchClause: AND a.created_time <= $toDate
     - name: status
       label: Status
       type: singlevaluelist
-      pattern: list://PENDING_FOR_PAYMENT:Pending for Payment,EDIT_APPLICATION:Edit Application,REJECTED:Rejected,APPROVED:Approved,PAID:Paid,PENDING_FOR_APPROVAL:Pending for Approval,INITIATED:Initiated
+      pattern: list://PENDING_FOR_VERIFICATION:Pending for Verification,PENDING_FOR_APPROVAL:Pending for Approval,EDIT_APPLICATION:Edit Application,APPROVED:Approved,DISCONNECTED:Disconnected,PERMANENTLY_DISCONNECTED:Permanently Disconnected,REJECTED:Rejected
       source: garbage
       isMandatory: false
       searchClause: AND a.status = $status
   query: |
     select
-    ac.tenant_id,
+    a.tenant as tenant_id,
     a.application_no,
     a.status,
-    ac.name as name,
-    ac.mobile_number as mobilenumber,
-    ac.gender,
-    ac.business_service,
-    ac.is_active,
-    ac.due_date
-    from ug_grbg_application a, ug_grbg_account ac
-    where a.garbage_id = ac.garbage_id
+    a.garbage_no,
+    a.property_id,
+    a.connection_status,
+    a.payment_status,
+    a.business_service,
+    a.due_date
+    from ug_gc_application a
+    where 1=1
