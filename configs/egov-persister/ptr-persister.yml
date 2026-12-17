@@ -9,9 +9,9 @@ serviceMaps:
 
         # applicantName, mobileNumber and emailId are owned by egov-user and referenced through user_uuid.
         # The legacy columns remain in eg_ptr_registration for existing rows and stay null for new rows.
-        # Opted-out applicant contact values are stored encrypted in additional_info.
+        # Opted-out email is stored encrypted in additional_info; alternate mobile has its own encrypted column.
         # fathername is still written here because it is not mapped to an egov-user field.
-        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,fathername,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime,user_uuid,address_id,additional_info) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,fathername,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime,user_uuid,address_id,alternate_mobile_no,additional_info) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
           jsonMaps:
             - jsonPath: $.PetRegistrationApplications.*.id
@@ -50,6 +50,8 @@ serviceMaps:
             - jsonPath: $.PetRegistrationApplications.*.userUuid
 
             - jsonPath: $.PetRegistrationApplications.*.addressId
+
+            - jsonPath: $.PetRegistrationApplications.*.alternateMobileNo
 
             - jsonPath: $.PetRegistrationApplications.*.additionalInfo
               type: JSON
@@ -156,9 +158,9 @@ serviceMaps:
 
         # applicantName, mobileNumber and emailId are owned by egov-user and referenced through user_uuid.
         # The legacy columns remain in eg_ptr_registration for existing rows and stay null for new rows.
-        # Opted-out applicant contact values are stored encrypted in additional_info.
+        # Opted-out email is stored encrypted in additional_info; alternate mobile has its own encrypted column.
         # fathername is still written here because it is not mapped to an egov-user field.
-        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,fathername,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime,user_uuid,address_id,additional_info) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,fathername,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime,user_uuid,address_id,alternate_mobile_no,additional_info) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
           jsonMaps:
             - jsonPath: $.PetRegistrationApplications.*.id
@@ -197,6 +199,8 @@ serviceMaps:
             - jsonPath: $.PetRegistrationApplications.*.userUuid
 
             - jsonPath: $.PetRegistrationApplications.*.addressId
+
+            - jsonPath: $.PetRegistrationApplications.*.alternateMobileNo
 
             - jsonPath: $.PetRegistrationApplications.*.additionalInfo
               type: JSON
