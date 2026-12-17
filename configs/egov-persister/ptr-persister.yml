@@ -9,8 +9,9 @@ serviceMaps:
 
         # applicantName, mobileNumber and emailId are owned by egov-user and referenced through user_uuid.
         # The legacy columns remain in eg_ptr_registration for existing rows and stay null for new rows.
+        # Opted-out applicant contact values are stored encrypted in additional_info.
         # fathername is still written here because it is not mapped to an egov-user field.
-        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,fathername,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime,user_uuid,address_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,fathername,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime,user_uuid,address_id,additional_info) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
           jsonMaps:
             - jsonPath: $.PetRegistrationApplications.*.id
@@ -49,6 +50,10 @@ serviceMaps:
             - jsonPath: $.PetRegistrationApplications.*.userUuid
 
             - jsonPath: $.PetRegistrationApplications.*.addressId
+
+            - jsonPath: $.PetRegistrationApplications.*.additionalInfo
+              type: JSON
+              dbType: JSONB
 
         # Personal address is stored in egov-user (address_id on eg_ptr_registration). Legacy eg_ptr_address rows are not written for new applications.
         - query: INSERT INTO eg_ptr_petdetails(id, petName, petType, breedType, petAge, petGender, clinicName, doctorName, lastVaccineDate, vaccinationNumber, petDetailsId, petColor, adoptionDate, birthDate, identificationMark) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
@@ -151,8 +156,9 @@ serviceMaps:
 
         # applicantName, mobileNumber and emailId are owned by egov-user and referenced through user_uuid.
         # The legacy columns remain in eg_ptr_registration for existing rows and stay null for new rows.
+        # Opted-out applicant contact values are stored encrypted in additional_info.
         # fathername is still written here because it is not mapped to an egov-user field.
-        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,fathername,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime,user_uuid,address_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO eg_ptr_registration(id,tenantid,applicationnumber,fathername,applicationType,validityDate,status,expireFlag,petToken,previousApplicationNumber,propertyId,createdby,lastmodifiedby,createdtime,lastmodifiedtime,user_uuid,address_id,additional_info) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
           jsonMaps:
             - jsonPath: $.PetRegistrationApplications.*.id
@@ -191,6 +197,10 @@ serviceMaps:
             - jsonPath: $.PetRegistrationApplications.*.userUuid
 
             - jsonPath: $.PetRegistrationApplications.*.addressId
+
+            - jsonPath: $.PetRegistrationApplications.*.additionalInfo
+              type: JSON
+              dbType: JSONB
 
         # Personal address is stored in egov-user (address_id on eg_ptr_registration). Legacy eg_ptr_address rows are not written for new applications.
         - query: INSERT INTO eg_ptr_petdetails(id, petName, petType, breedType, petAge, petGender, clinicName, doctorName, lastVaccineDate, vaccinationNumber, petDetailsId, petColor, adoptionDate, birthDate, identificationMark) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
