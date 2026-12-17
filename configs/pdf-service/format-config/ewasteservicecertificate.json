@@ -118,7 +118,17 @@
                 "text": [
                   "Payment Method: ",
                   {
-                    "text": "ONLINE",
+                    "text": "{{Payment_Method}}",
+                    "bold": true
+                  }
+                ],
+                "style": "content"
+              },
+              {
+                "text": [
+                  "{{PDF_STATIC_LABEL_TRANSACTION_ID}}: ",
+                  {
+                    "text": "{{Transaction_Id}}",
                     "bold": true
                   }
                 ],
@@ -145,6 +155,26 @@
           0,
           20
         ]
+      },
+      {
+        "text": "{{PDF_STATIC_LABEL_PRODUCT_DETAILS}}",
+        "style": "subheader",
+        "margin": [0, 5, 0, 5]
+      },
+      {
+        "table": {
+          "headerRows": 1,
+          "widths": ["*", "auto", "auto"],
+          "body": [
+            [
+              { "text": "{{PDF_STATIC_LABEL_PRODUCT_NAME}}", "bold": true },
+              { "text": "{{PDF_STATIC_LABEL_QUANTITY}}", "bold": true },
+              { "text": "{{PDF_STATIC_LABEL_PRICE}}", "bold": true }
+            ],
+            "{{ewasteDetailsTable}}"
+          ]
+        },
+        "margin": [0, 0, 0, 15]
       },
       {
         "text": "This is to certify that the e-waste described above has been collected and properly disposed of by the registered vendor. The certificate is issued to acknowledge the successful completion of the e-waste disposal process.",
