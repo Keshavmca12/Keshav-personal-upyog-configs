@@ -79,13 +79,13 @@ ReportDefinitions:
           ed.productname,
           ed.quantity,
           ed.price,
-          ap.applicantname,
-          ap.mobilenumber
+          u.name AS applicantname,
+          u.mobilenumber AS mobilenumber
       FROM eg_ew_requests ew
       INNER JOIN eg_ew_ewastedetails ed
           ON ew.id = ed.ewid
-      INNER JOIN eg_ew_applicantdetails ap
-          ON ap.ewid = ew.id
+      LEFT JOIN eg_user u
+          ON u.uuid = ew.user_uuid
       WHERE ew.tenantid = $tenantid
 
     orderby: |

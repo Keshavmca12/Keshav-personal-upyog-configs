@@ -189,13 +189,78 @@
               {
                 "variable": "Pickup_Date",
                 "value": {
-                  "path": "$.pickupDate"
+                  "path": "$.pickUpDate"
                 }
               },
               {
                 "variable": "Payment_Method",
                 "value": {
                   "path": "$.paymentMode"
+                },
+                "localisation": {
+                  "required": true,
+                  "prefix": "EW_PAYMENT_MODE",
+                  "module": "rainmaker-ew"
+                }
+              },
+              {
+                "variable": "PDF_STATIC_LABEL_TRANSACTION_ID",
+                "value": {
+                  "path": "PDF_STATIC_LABEL_TRANSACTION_ID"
+                },
+                "type": "label",
+                "localisation": {
+                  "required": true,
+                  "prefix": null,
+                  "module": "rainmaker-ew"
+                }
+              },
+              {
+                "variable": "PDF_STATIC_LABEL_PRODUCT_DETAILS",
+                "value": {
+                  "path": "PDF_STATIC_LABEL_PRODUCT_DETAILS"
+                },
+                "type": "label",
+                "localisation": {
+                  "required": true,
+                  "prefix": null,
+                  "module": "rainmaker-ew"
+                }
+              },
+              {
+                "variable": "PDF_STATIC_LABEL_PRODUCT_NAME",
+                "value": {
+                  "path": "PDF_STATIC_LABEL_PRODUCT_NAME"
+                },
+                "type": "label",
+                "localisation": {
+                  "required": true,
+                  "prefix": null,
+                  "module": "rainmaker-ew"
+                }
+              },
+              {
+                "variable": "PDF_STATIC_LABEL_QUANTITY",
+                "value": {
+                  "path": "PDF_STATIC_LABEL_QUANTITY"
+                },
+                "type": "label",
+                "localisation": {
+                  "required": true,
+                  "prefix": null,
+                  "module": "rainmaker-ew"
+                }
+              },
+              {
+                "variable": "PDF_STATIC_LABEL_PRICE",
+                "value": {
+                  "path": "PDF_STATIC_LABEL_PRICE"
+                },
+                "type": "label",
+                "localisation": {
+                  "required": true,
+                  "prefix": null,
+                  "module": "rainmaker-ew"
                 }
               },
               {
@@ -207,6 +272,7 @@
               {
                 "variable": "ewasteDetailsTable",
                 "type": "array-column",
+                "isMandatory": false,
                 "value": {
                   "path": "$.ewasteDetails.*"
                 },

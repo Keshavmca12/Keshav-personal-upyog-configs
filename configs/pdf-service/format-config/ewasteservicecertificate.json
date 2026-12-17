@@ -126,7 +126,7 @@
               },
               {
                 "text": [
-                  "Transaction Id: ",
+                  "{{PDF_STATIC_LABEL_TRANSACTION_ID}}: ",
                   {
                     "text": "{{Transaction_Id}}",
                     "bold": true
@@ -157,7 +157,7 @@
         ]
       },
       {
-        "text": "Product Details:",
+        "text": "{{PDF_STATIC_LABEL_PRODUCT_DETAILS}}",
         "style": "subheader",
         "margin": [0, 5, 0, 5]
       },
@@ -167,9 +167,9 @@
           "widths": ["*", "auto", "auto"],
           "body": [
             [
-              { "text": "Product Name", "bold": true },
-              { "text": "Quantity", "bold": true },
-              { "text": "Price (₹)", "bold": true }
+              { "text": "{{PDF_STATIC_LABEL_PRODUCT_NAME}}", "bold": true },
+              { "text": "{{PDF_STATIC_LABEL_QUANTITY}}", "bold": true },
+              { "text": "{{PDF_STATIC_LABEL_PRICE}}", "bold": true }
             ],
             "{{ewasteDetailsTable}}"
           ]
