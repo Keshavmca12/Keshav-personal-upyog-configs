@@ -63,12 +63,6 @@ serviceMaps:
             - jsonPath: $.waterTankerBookingDetail.auditDetails.createdBy
             - jsonPath: $.waterTankerBookingDetail.auditDetails.lastModifiedBy
             - jsonPath: $.waterTankerBookingDetail.auditDetails.lastModifiedTime
-            - jsonPath: $.waterTankerBookingDetail.userUuid
-            - jsonPath: $.waterTankerBookingDetail.addressId
-            - jsonPath: $.waterTankerBookingDetail.alternateMobileNo
-            - jsonPath: $.waterTankerBookingDetail.additionalInfo
-              type: JSON
-              dbType: JSONB
             - jsonPath: $.waterTankerBookingDetail.bookingId
 
         - query: INSERT INTO public.upyog_rs_water_tanker_booking_details_auditdetails SELECT * FROM public.upyog_rs_water_tanker_booking_details WHERE booking_id = ?;
@@ -135,12 +129,6 @@ serviceMaps:
             - jsonPath: $.mobileToiletBookingDetail.auditDetails.createdBy
             - jsonPath: $.mobileToiletBookingDetail.auditDetails.lastModifiedBy
             - jsonPath: $.mobileToiletBookingDetail.auditDetails.lastModifiedTime
-            - jsonPath: $.mobileToiletBookingDetail.userUuid
-            - jsonPath: $.mobileToiletBookingDetail.addressId
-            - jsonPath: $.mobileToiletBookingDetail.alternateMobileNo
-            - jsonPath: $.mobileToiletBookingDetail.additionalInfo
-              type: JSON
-              dbType: JSONB
             - jsonPath: $.mobileToiletBookingDetail.bookingId
 
         - query: INSERT INTO public.upyog_rs_mobile_toilet_booking_details_auditdetails SELECT * FROM public.upyog_rs_mobile_toilet_booking_details WHERE booking_id = ?;
