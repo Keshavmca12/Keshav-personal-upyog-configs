@@ -102,8 +102,8 @@ ReportDefinitions:
         tp.booking_no AS bookingno,
         tp.tenant_id AS tenantid,
         tp.reason_for_pruning AS reasonofpruning,
-        COALESCE(uaddr.latitude::text, tp.latitude::text) AS latitude,
-        COALESCE(uaddr.longitude::text, tp.longitude::text) AS longitude,
+        COALESCE(tp.latitude::text, uaddr.latitude::text) AS latitude,
+        COALESCE(tp.longitude::text, uaddr.longitude::text) AS longitude,
         tp.application_date AS applicationdate,
         tp.booking_status AS status,
         COALESCE(u.mobilenumber, tp.mobile_number) AS mobilenumber,
@@ -112,6 +112,7 @@ ReportDefinitions:
           WHEN uaddr.id IS NOT NULL THEN
             CONCAT_WS(' ',
               NULLIF(uaddr.housenumber, ''),
+              NULLIF(uaddr.address, ''),
               NULLIF(uaddr.address2, ''),
               NULLIF(uaddr.streetname, ''),
               NULLIF(uaddr.city, ''),
@@ -131,6 +132,6 @@ ReportDefinitions:
         ON tp.applicant_uuid = u.uuid
       LEFT JOIN
         eg_user_address uaddr
-        ON tp.address_detail_id ~ '^[0-9]+$' AND tp.address_detail_id::bigint = uaddr.id
+        ON CASE WHEN tp.address_detail_id ~ '^[0-9]+$' THEN tp.address_detail_id::bigint END = uaddr.id
       WHERE 
         1=1
