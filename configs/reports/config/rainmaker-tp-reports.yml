@@ -71,11 +71,12 @@ ReportDefinitions:
         isMandatory: false
         searchClause: AND tp.booking_no = $bookingno
       - name: mobilenumber
-        label: Mobile Number
+        label: Mobile Number (Legacy)
         type: string
         source: tp
         isMandatory: false
-        searchClause: AND COALESCE(u.mobilenumber, tp.mobile_number) = $mobilenumber
+        # Legacy-only: eg_user.mobilenumber is encrypted, so profile-backed bookings must be searched via bookingno or tp-services _search
+        searchClause: AND tp.mobile_number = $mobilenumber
       - name: status
         label: Status
         type: singlevaluelist
@@ -106,26 +107,17 @@ ReportDefinitions:
         tp.application_date AS applicationdate,
         tp.booking_status AS status,
         COALESCE(u.mobilenumber, tp.mobile_number) AS mobilenumber,
-        INITCAP(COALESCE(u.name, a.name)) AS name,
+        u.name AS name,
         CASE
           WHEN uaddr.id IS NOT NULL THEN
             CONCAT_WS(' ',
               NULLIF(uaddr.housenumber, ''),
-              NULLIF(uaddr.address, ''),
               NULLIF(uaddr.address2, ''),
               NULLIF(uaddr.streetname, ''),
               NULLIF(uaddr.city, ''),
               NULLIF(uaddr.locality, '')
             )
-          ELSE
-            CONCAT(
-              COALESCE(addr.house_no, ''), ' ',
-              COALESCE(addr.address_line_1, ''), ' ',
-              COALESCE(addr.address_line_2, ''), ' ',
-              COALESCE(addr.street_name, ''), ' ',
-              COALESCE(addr.city, ''), ' ',
-              COALESCE(addr.locality, '')
-            )
+          ELSE NULL
         END AS address,
         CASE 
           WHEN tp.booking_status = 'TREE_PRUNING_SERVICE_COMPLETED' 
@@ -140,11 +132,5 @@ ReportDefinitions:
       LEFT JOIN
         eg_user_address uaddr
         ON tp.address_detail_id ~ '^[0-9]+$' AND tp.address_detail_id::bigint = uaddr.id
-      LEFT JOIN 
-        upyog_rs_tree_pruning_applicant_details a 
-        ON tp.booking_id = a.booking_id
-      LEFT JOIN 
-        upyog_rs_tree_pruning_address_details addr 
-        ON a.applicant_id = addr.applicant_id
       WHERE 
         1=1
