@@ -57,17 +57,6 @@ serviceMaps:
               type: JSON
               dbType: JSONB
 
-        # Only module-owned door number and coordinates are stored here; personal address fields stay in egov-user.
-        - query: INSERT INTO eg_ptr_address(id, tenantid, doorno, latitude, longitude, registrationid) VALUES (?, ?, ?, ?, ?, ?);
-          basePath: PetRegistrationApplications.*.address
-          jsonMaps:
-            - jsonPath: $.PetRegistrationApplications.*.address.id
-            - jsonPath: $.PetRegistrationApplications.*.address.tenantId
-            - jsonPath: $.PetRegistrationApplications.*.address.doorNo
-            - jsonPath: $.PetRegistrationApplications.*.address.latitude
-            - jsonPath: $.PetRegistrationApplications.*.address.longitude
-            - jsonPath: $.PetRegistrationApplications.*.address.registrationId
-
         - query: INSERT INTO eg_ptr_petdetails(id, petName, petType, breedType, petAge, petGender, clinicName, doctorName, lastVaccineDate, vaccinationNumber, petDetailsId, petColor, adoptionDate, birthDate, identificationMark) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
           jsonMaps:
@@ -215,17 +204,6 @@ serviceMaps:
             - jsonPath: $.PetRegistrationApplications.*.additionalInfo
               type: JSON
               dbType: JSONB
-
-        # Only module-owned door number and coordinates are stored here; personal address fields stay in egov-user.
-        - query: INSERT INTO eg_ptr_address(id, tenantid, doorno, latitude, longitude, registrationid) VALUES (?, ?, ?, ?, ?, ?);
-          basePath: PetRegistrationApplications.*.address
-          jsonMaps:
-            - jsonPath: $.PetRegistrationApplications.*.address.id
-            - jsonPath: $.PetRegistrationApplications.*.address.tenantId
-            - jsonPath: $.PetRegistrationApplications.*.address.doorNo
-            - jsonPath: $.PetRegistrationApplications.*.address.latitude
-            - jsonPath: $.PetRegistrationApplications.*.address.longitude
-            - jsonPath: $.PetRegistrationApplications.*.address.registrationId
 
         - query: INSERT INTO eg_ptr_petdetails(id, petName, petType, breedType, petAge, petGender, clinicName, doctorName, lastVaccineDate, vaccinationNumber, petDetailsId, petColor, adoptionDate, birthDate, identificationMark) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: PetRegistrationApplications.*
